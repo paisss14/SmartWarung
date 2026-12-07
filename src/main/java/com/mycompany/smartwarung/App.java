@@ -145,7 +145,7 @@ public class App extends Application {
         stage.show();
     }
 
-    // ================= Tahap 2 + 3: proses simpan dengan validasi =================
+  
     private void prosesTransaksi(boolean pemasukan) {
         String tgl = tfTanggal.getText().trim();
         String barang = tfBarang.getText().trim();
@@ -153,14 +153,14 @@ public class App extends Application {
         String satuan = cbSatuan.getEditor().getText().trim();
         String sHarga = tfHarga.getText().trim();
 
-        // Tahap 3: Alert jika ada kolom yang belum diisi
+     
         if (tgl.isEmpty() || barang.isEmpty() || sJumlah.isEmpty() || satuan.isEmpty() || sHarga.isEmpty()) {
             tampilkanAlert(AlertType.WARNING, "Data Belum Lengkap",
                     "Semua kolom wajib diisi sebelum transaksi dicatat.");
             return;
         }
 
-        // Tahap 3: validasi format tanggal
+     
         try {
             LocalDate.parse(tgl, FORMAT_TANGGAL);
         } catch (DateTimeParseException ex) {
@@ -169,7 +169,7 @@ public class App extends Application {
             return;
         }
 
-        // Tahap 3: try-catch jika user salah memasukkan format angka
+      
         try {
             double jumlah = Double.parseDouble(sJumlah);
             long harga = Long.parseLong(sHarga);
