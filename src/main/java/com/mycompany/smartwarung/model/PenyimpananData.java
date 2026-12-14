@@ -3,6 +3,7 @@ package com.mycompany.smartwarung.model;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -65,5 +66,15 @@ public class PenyimpananData {
             hasil.add((Transaksi) unsur);
         }
         return hasil;
+    }
+        /**
+     * Menulis teks (misalnya laporan) ke sebuah file.
+     *
+     * @param tujuan lokasi file tujuan
+     * @param isi teks yang ditulis
+     * @throws IOException jika file tidak dapat ditulis
+     */
+    public void eksporTeks(Path tujuan, String isi) throws IOException {
+        Files.writeString(tujuan, isi, StandardCharsets.UTF_8);
     }
 }
