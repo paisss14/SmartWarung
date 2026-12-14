@@ -33,7 +33,7 @@ public class App extends Application {
     /**
      * Menjalankan aplikasi.
      *
-     * @param args argumen command line (tidak dipakai)
+     * 
      */
     public static void main(String[] args) {
         launch(args);
